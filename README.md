@@ -2,6 +2,11 @@
 
 # [CheeseSwap](https://cheeseswap.app) Web interface swap/exchange
 
+## Node.js
+
+Use Node.js 24 for local development and builds. With nvm, run `nvm install` and
+`nvm use` from the repository root; the version is configured in `.nvmrc`.
+
 ## GitHub Pages and SEO
 
 The site uses clean URL paths on `cheeseswap.app`. The GitHub Actions workflow in

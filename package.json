@@ -5,6 +5,9 @@
   "license": "GPL-3.0-or-later",
   "private": true,
   "type": "module",
+  "engines": {
+    "node": ">=24 <25"
+  },
   "dependencies": {
     "@apollo/client": "^3.11.8",
     "@cheeseswapv2/core": "^2.0.1",
