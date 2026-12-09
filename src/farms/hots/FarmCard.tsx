@@ -168,6 +168,7 @@ const AmountControl = styled.div`
     cursor: pointer;
     font-size: 0.67rem;
     font-weight: 800;
+    white-space: nowrap;
   }
 `
 
@@ -383,7 +384,14 @@ export default function FarmCard({ farm }: FarmCardProps) {
               placeholder="0.0"
               value={amount}
             />
-            <button type="button" onClick={() => setAmount(formatUnits(farm.walletBalance, 18))}>MAX</button>
+            <button type="button" onClick={() => setAmount(formatUnits(farm.walletBalance, 18))}>Max wallet</button>
+            <button
+              type="button"
+              disabled={farm.stakedBalance === 0n}
+              onClick={() => setAmount(formatUnits(farm.stakedBalance, 18))}
+            >
+              Max staked
+            </button>
           </AmountControl>
           <Available>Available: {formatTokenAmount(farm.walletBalance)}</Available>
         </>
