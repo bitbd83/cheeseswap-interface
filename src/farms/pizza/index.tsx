@@ -4,7 +4,9 @@ import { formatUnits } from 'ethers'
 import CurrencyLogo from '../../components/CurrencyLogo'
 import { PIZZA } from '../../constants'
 import { useActiveWeb3React } from '../../hooks'
+import UpdatePoolsButton from '../UpdatePoolsButton'
 import FarmCard from './FarmCard'
+import { PIZZA_FARM_CHAIN_ID, PIZZA_FARM_MASTER_CHEF } from './config'
 import { usePizzaFarmData } from './usePizzaFarmData'
 
 const Page = styled.main`
@@ -287,6 +289,7 @@ export default function PizzaFarm() {
             <FarmTag>CheeseSwap Farms</FarmTag>
             <h1>Pizza Farm</h1>
             <p>Stake liquidity tokens and earn PIZZA rewards.</p>
+            <UpdatePoolsButton address={PIZZA_FARM_MASTER_CHEF} chainId={PIZZA_FARM_CHAIN_ID} farmName="Pizza" />
           </FarmCopy>
         </FarmIdentity>
         <Metric>

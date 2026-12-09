@@ -4,7 +4,8 @@ import { formatUnits } from 'ethers'
 import { ChainId, Token } from '@cheeseswapv2/sdk'
 import { useActiveWeb3React } from '../../hooks'
 import CurrencyLogo from '../../components/CurrencyLogo'
-import { HOTS_FARM_TOKEN_ADDRESSES } from './config'
+import UpdatePoolsButton from '../UpdatePoolsButton'
+import { HOTS_FARM_CHAIN_ID, HOTS_FARM_MASTER_CHEF, HOTS_FARM_TOKEN_ADDRESSES } from './config'
 import FarmCard from './FarmCard'
 import { useHotsFarmData } from './useHotsFarmData'
 
@@ -286,6 +287,7 @@ export default function HotsFarm() {
             <FarmTag>CheeseSwap Farms</FarmTag>
             <h1>HOTS Farm</h1>
             <p>Stake CheeseSwap LP tokens to earn HOTS rewards.</p>
+            <UpdatePoolsButton address={HOTS_FARM_MASTER_CHEF} chainId={HOTS_FARM_CHAIN_ID} farmName="HOTS" />
           </FarmCopy>
         </FarmIdentity>
         <Metric>

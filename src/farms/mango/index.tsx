@@ -2,7 +2,9 @@ import React, { useMemo, useState } from 'react'
 import styled from 'styled-components'
 import { formatUnits } from 'ethers'
 import { useActiveWeb3React } from '../../hooks'
+import UpdatePoolsButton from '../UpdatePoolsButton'
 import FarmCard from './FarmCard'
+import { MANGO_FARM_CHAIN_ID, MANGO_FARM_MASTER_CHEF } from './config'
 import mangoLogo from './assets/mango.svg'
 import { useMangoFarmData } from './useMangoFarmData'
 
@@ -277,6 +279,7 @@ export default function MangoFarm() {
             <FarmTag>CheeseSwap Farms</FarmTag>
             <h1>Mango Farm</h1>
             <p>Stake liquidity or MANGO tokens to earn MANGO rewards.</p>
+            <UpdatePoolsButton address={MANGO_FARM_MASTER_CHEF} chainId={MANGO_FARM_CHAIN_ID} farmName="Mango" />
           </FarmCopy>
         </FarmIdentity>
         <Metric>

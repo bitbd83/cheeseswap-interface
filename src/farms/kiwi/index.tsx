@@ -4,7 +4,8 @@ import { formatUnits } from 'ethers'
 import { ChainId, Token } from '@cheeseswapv2/sdk'
 import { useActiveWeb3React } from '../../hooks'
 import CurrencyLogo from '../../components/CurrencyLogo'
-import { KIWI_FARM_TOKEN_ADDRESSES } from './config'
+import UpdatePoolsButton from '../UpdatePoolsButton'
+import { KIWI_FARM_CHAIN_ID, KIWI_FARM_MASTER_CHEF, KIWI_FARM_TOKEN_ADDRESSES } from './config'
 import FarmCard from './FarmCard'
 import { useKiwiFarmData } from './useKiwiFarmData'
 
@@ -271,6 +272,7 @@ export default function KiwiFarm() {
             <FarmTag>CheeseSwap Farms</FarmTag>
             <h1>Kiwi Farm</h1>
             <p>Stake liquidity tokens to earn KIWI rewards.</p>
+            <UpdatePoolsButton address={KIWI_FARM_MASTER_CHEF} chainId={KIWI_FARM_CHAIN_ID} farmName="Kiwi" />
           </FarmCopy>
         </FarmIdentity>
         <Metric>
