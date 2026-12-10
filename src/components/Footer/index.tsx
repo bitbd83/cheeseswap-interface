@@ -101,10 +101,10 @@ export default function Footer() {
       <FooterWrapper>
         <LogoTitle src={LogoH} alt="CheeseSwap Logo" />
         <Title>
-          EVM Based Token Swap AMM Dex Platform
+          EVM Based AMM DeFi Platform
         </Title>
         <Title2>
-          © Copyright 2020-2027 Cheeseswap.
+          © Copyright 2020-2027 Cheeseswap.App
         </Title2>
          </FooterWrapper>
       <FooterWrapper>

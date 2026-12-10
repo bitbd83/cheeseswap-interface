@@ -199,8 +199,8 @@ export default function App() {
   }, [])
 
   return (
-    <Suspense fallback={null}>
-      <BrowserRouter>
+    <BrowserRouter>
+      <Suspense fallback={null}>
         <Route component={GoogleAnalyticsReporter} />
         <SEOManager />
         <AppWrapper>
@@ -262,7 +262,7 @@ export default function App() {
             </TranslationsContext.Provider>
           </LanguageContext.Provider>
         </AppWrapper>
-      </BrowserRouter>
-    </Suspense>
+      </Suspense>
+    </BrowserRouter>
   )
 }
