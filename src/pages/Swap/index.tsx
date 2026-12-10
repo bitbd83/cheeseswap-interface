@@ -130,16 +130,10 @@ const HeaderWrapper = styled.div`
 `
 
 const PercentageOptions = styled.div`
-  display: none;
+  display: flex;
   justify-content: flex-end;
   gap: 0.4rem;
   margin-top: 0.5rem;
-`
-
-const SellInputWrapper = styled.div`
-  &:focus-within ${PercentageOptions} {
-    display: flex;
-  }
 `
 
 const PercentageButton = styled.button`
@@ -174,6 +168,7 @@ export default function Swap() {
   ]
   const [dismissTokenWarning, setDismissTokenWarning] = useState<boolean>(false)
   const [showChart, setShowChart] = useState<boolean>(false)
+  const [showSellPercentages, setShowSellPercentages] = useState(false)
   const swapPanelRef = useRef<HTMLDivElement>(null)
   const [swapPanelHeight, setSwapPanelHeight] = useState<number | null>(null)
   const urlLoadedTokens: Token[] = useMemo(
@@ -466,7 +461,20 @@ export default function Swap() {
           />
 
           <AutoColumn gap={'md'}>
-            <SellInputWrapper>
+            <div
+              onFocus={event => {
+                const target = event.target
+                setShowSellPercentages(
+                  event.currentTarget.contains(target) &&
+                    (target.matches('.token-amount-input') || Boolean(target.closest('[data-sell-percentages]')))
+                )
+              }}
+              onBlur={event => {
+                if (!event.currentTarget.contains(event.relatedTarget)) {
+                  setShowSellPercentages(false)
+                }
+              }}
+            >
               <CurrencyInputPanel
                 label={
                   independentField === Field.OUTPUT && !showWrap && trade
@@ -482,8 +490,8 @@ export default function Swap() {
                 otherCurrency={currencies[Field.OUTPUT]}
                 id="swap-currency-input"
               />
-              {independentField === Field.INPUT && typedValue !== '' && (
-                <PercentageOptions aria-label="Sell balance percentage">
+              {showSellPercentages && (
+                <PercentageOptions role="group" aria-label="Sell balance percentage" data-sell-percentages>
                   {SELL_PERCENTAGES.map(percentage => (
                     <PercentageButton
                       key={percentage}
@@ -496,7 +504,7 @@ export default function Swap() {
                   ))}
                 </PercentageOptions>
               )}
-            </SellInputWrapper>
+            </div>
             <AutoColumn justify="space-between">
               <AutoRow justify={isExpertMode ? 'space-between' : 'center'} style={{ padding: '0 1rem' }}>
                 <ArrowWrapper clickable>
