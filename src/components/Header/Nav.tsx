@@ -30,13 +30,9 @@ const ANALYTICS_LINKS: LinkItem[] = [
 ]
 
 const MORE_LINKS: LinkItem[] = [
-  { label: 'Audit (CertiK)', href: 'https://skynet.certik.com/projects/cheeseswap' },
+  { label: 'LP Recover', to: '/recover' },
   { label: 'Cross-Chain', to: '/bridge' },
   { label: 'Transactions', to: '/transactions' },
-  { label: 'Docs', href: 'https://docs.cheeseswap.app' },
-  { label: 'API', href: 'https://api.cheeseswap.app' },
-  { label: 'Discord', href: 'https://discord.gg/KeFQnRmyW8' },
-  { label: 'Github', href: 'https://github.com/cheeseswapbsc/' }
 ]
 
 const Nav: React.FC = () => {
