@@ -36,7 +36,7 @@ import {
 } from '../../state/swap/hooks'
 import { useExpertModeManager, useUserDeadline, useUserSlippageTolerance } from '../../state/user/hooks'
 import { LinkStyledButton, TYPE } from '../../components/Shared'
-import { maxAmountSpend } from '../../utils/maxAmountSpend'
+import { maxAmountSpend, percentageAmountSpend } from '../../utils/maxAmountSpend'
 import { computeTradePriceBreakdown, warningSeverity } from '../../utils/prices'
 import AppBody from '../AppBody'
 
@@ -128,6 +128,41 @@ const HeaderWrapper = styled.div`
   margin-bottom: 8px;
   gap: 0.85rem;
 `
+
+const PercentageOptions = styled.div`
+  display: none;
+  justify-content: flex-end;
+  gap: 0.4rem;
+  margin-top: 0.5rem;
+`
+
+const SellInputWrapper = styled.div`
+  &:focus-within ${PercentageOptions} {
+    display: flex;
+  }
+`
+
+const PercentageButton = styled.button`
+  border: 0;
+  border-radius: 8px;
+  padding: 0.35rem 0.65rem;
+  background: ${({ theme }) => theme.colors.bg3};
+  color: ${({ theme }) => theme.colors.text1};
+  cursor: pointer;
+  font-size: 0.75rem;
+  font-weight: 600;
+
+  &:hover:not(:disabled), &:focus-visible {
+    color: ${({ theme }) => theme.colors.primary1};
+  }
+
+  &:disabled {
+    cursor: not-allowed;
+    opacity: 0.5;
+  }
+`
+
+const SELL_PERCENTAGES = [25, 50, 75, 100] as const
 
 export default function Swap() {
   const loadedUrlParams = useDefaultsFromURLSearch()
@@ -273,7 +308,6 @@ export default function Swap() {
   }, [approval, approvalSubmitted])
 
   const maxAmountInput: CurrencyAmount | undefined = maxAmountSpend(currencyBalances[Field.INPUT])
-  const atMaxAmountInput = Boolean(maxAmountInput && parsedAmounts[Field.INPUT]?.equalTo(maxAmountInput))
 
   // the callback to execute the swap
   const { callback: swapCallback, error: swapCallbackError } = useSwapCallback(
@@ -368,6 +402,16 @@ export default function Swap() {
     maxAmountInput && onUserInput(Field.INPUT, maxAmountInput.toExact())
   }, [maxAmountInput, onUserInput])
 
+  const handlePercentageInput = useCallback(
+    (percentage: (typeof SELL_PERCENTAGES)[number]) => {
+      const balance = currencyBalances[Field.INPUT]
+      if (balance) {
+        onUserInput(Field.INPUT, percentageAmountSpend(balance, percentage).toExact())
+      }
+    },
+    [currencyBalances, onUserInput]
+  )
+
   const handleOutputSelect = useCallback(
     outputCurrency => {
       onCurrencySelection(Field.OUTPUT, outputCurrency)
@@ -422,21 +466,37 @@ export default function Swap() {
           />
 
           <AutoColumn gap={'md'}>
-            <CurrencyInputPanel
-              label={
-                independentField === Field.OUTPUT && !showWrap && trade
-                  ? 'Sell (estimated)'
-                  : TranslateString(76, 'Sell')
-              }
-              value={formattedAmounts[Field.INPUT]}
-              showMaxButton={!atMaxAmountInput}
-              currency={currencies[Field.INPUT]}
-              onUserInput={handleTypeInput}
-              onMax={handleMaxInput}
-              onCurrencySelect={handleInputSelect}
-              otherCurrency={currencies[Field.OUTPUT]}
-              id="swap-currency-input"
-            />
+            <SellInputWrapper>
+              <CurrencyInputPanel
+                label={
+                  independentField === Field.OUTPUT && !showWrap && trade
+                    ? 'Sell (estimated)'
+                    : TranslateString(76, 'Sell')
+                }
+                value={formattedAmounts[Field.INPUT]}
+                showMaxButton={false}
+                currency={currencies[Field.INPUT]}
+                onUserInput={handleTypeInput}
+                onMax={handleMaxInput}
+                onCurrencySelect={handleInputSelect}
+                otherCurrency={currencies[Field.OUTPUT]}
+                id="swap-currency-input"
+              />
+              {independentField === Field.INPUT && typedValue !== '' && (
+                <PercentageOptions aria-label="Sell balance percentage">
+                  {SELL_PERCENTAGES.map(percentage => (
+                    <PercentageButton
+                      key={percentage}
+                      type="button"
+                      disabled={!maxAmountInput || JSBI.equal(maxAmountInput.raw, JSBI.BigInt(0))}
+                      onClick={() => handlePercentageInput(percentage)}
+                    >
+                      {percentage === 100 ? 'Max' : `${percentage}%`}
+                    </PercentageButton>
+                  ))}
+                </PercentageOptions>
+              )}
+            </SellInputWrapper>
             <AutoColumn justify="space-between">
               <AutoRow justify={isExpertMode ? 'space-between' : 'center'} style={{ padding: '0 1rem' }}>
                 <ArrowWrapper clickable>
